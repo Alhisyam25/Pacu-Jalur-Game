@@ -1,14 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pacu Jalur Challenge</title>
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacu Jalur Challenge</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Pacu Jalur Challenge</h1>
-  <canvas id="gameCanvas" width="800" height="400"></canvas>
-  <script src="game.js"></script>
+    <h1>Pacu Jalur Challenge 🛶</h1>
+    <p>Player 1: Tekan <strong>A</strong> | Player 2: Tekan <strong>L</strong></p>
+
+    <div class="race-track">
+        <div id="player1" class="boat">🚣‍♂️</div>
+        <div id="player2" class="boat">🚣‍♀️</div>
+        <div class="finish-line"></div>
+    </div>
+
+    <div id="winner"></div>
+
+    <script src="game.js"></script>
 </body>
 </html>

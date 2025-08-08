@@ -1,57 +1,33 @@
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
+let player1 = document.getElementById("player1");
+let player2 = document.getElementById("player2");
+let winnerText = document.getElementById("winner");
 
-let player = { x: 50, y: 180, width: 50, height: 40, speed: 0 };
-let finishLine = 750;
-let isFinished = false;
+let p1Pos = 0;
+let p2Pos = 0;
+const finishX = document.querySelector(".race-track").offsetWidth - 70;
+let gameOver = false;
 
-// Draw function
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+document.addEventListener("keydown", (e) => {
+    if (gameOver) return;
 
-  // Finish line
-  ctx.fillStyle = 'white';
-  ctx.fillRect(finishLine, 0, 10, canvas.height);
-
-  // Player boat
-  ctx.fillStyle = 'brown';
-  ctx.fillRect(player.x, player.y, player.width, player.height);
-
-  if (isFinished) {
-    ctx.fillStyle = 'yellow';
-    ctx.font = '30px Arial';
-    ctx.fillText('Finish!', canvas.width / 2 - 50, canvas.height / 2);
-  }
-}
-
-// Update function
-function update() {
-  if (!isFinished) {
-    player.x += player.speed;
-    if (player.x + player.width >= finishLine) {
-      isFinished = true;
+    if (e.key.toLowerCase() === "a") {
+        p1Pos += 10;
+        player1.style.left = p1Pos + "px";
     }
-  }
-}
+    if (e.key.toLowerCase() === "l") {
+        p2Pos += 10;
+        player2.style.left = p2Pos + "px";
+    }
 
-// Game loop
-function gameLoop() {
-  update();
-  draw();
-  requestAnimationFrame(gameLoop);
-}
-
-// Controls (spacebar to paddle)
-document.addEventListener('keydown', (e) => {
-  if (e.code === 'Space' && !isFinished) {
-    player.speed += 2;
-  }
+    checkWinner();
 });
 
-document.addEventListener('keyup', (e) => {
-  if (e.code === 'Space') {
-    player.speed = 0;
-  }
-});
-
-gameLoop();
+function checkWinner() {
+    if (p1Pos >= finishX) {
+        winnerText.textContent = "🏆 Player 1 Menang!";
+        gameOver = true;
+    } else if (p2Pos >= finishX) {
+        winnerText.textContent = "🏆 Player 2 Menang!";
+        gameOver = true;
+    }
+}

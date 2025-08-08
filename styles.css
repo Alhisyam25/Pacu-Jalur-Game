@@ -1,11 +1,45 @@
 body {
-  text-align: center;
-  background: #87ceeb;
-  font-family: Arial, sans-serif;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #e6f7ff;
 }
-canvas {
-  background: #1e90ff;
-  display: block;
-  margin: 20px auto;
-  border: 2px solid #000;
+
+.race-track {
+    position: relative;
+    width: 90%;
+    height: 150px;
+    margin: 30px auto;
+    background: #a3d977;
+    border: 3px solid #333;
+    overflow: hidden;
+}
+
+.boat {
+    position: absolute;
+    font-size: 2rem;
+    left: 0;
+    transition: left 0.05s linear;
+}
+
+#player1 {
+    top: 20px;
+}
+
+#player2 {
+    top: 90px;
+}
+
+.finish-line {
+    position: absolute;
+    top: 0;
+    right: 50px;
+    width: 5px;
+    height: 100%;
+    background: red;
+}
+
+#winner {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
 }
