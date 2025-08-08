@@ -1,51 +1,95 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pacu Jalur Challenge</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pacu Jalur Challenge</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <!-- START SCREEN -->
-    <section id="start-screen">
-        <h1>🛶 Pacu Jalur Challenge</h1>
-        <div class="menu-buttons">
-            <button onclick="startGame()">Start Game</button>
-            <button onclick="showHowTo()">How to Play</button>
-            <button onclick="showLeaderboard()">Leaderboard</button>
+  <!-- START SCREEN -->
+  <section id="start-screen" class="screen">
+    <h1>🛶 Pacu Jalur Challenge</h1>
+    <div class="menu-buttons">
+      <button id="btn-start-2p">Start - 2 Players</button>
+      <button id="btn-start-ai">Start - VS AI</button>
+      <button id="btn-howto">How to Play</button>
+      <button id="btn-leader">Leaderboard</button>
+    </div>
+    <p class="fact">Fakta Budaya: Pacu Jalur berasal dari Riau — sebuah tradisi balap perahu.</p>
+    <p class="controls">
+      <strong>Controls:</strong>
+      <span>P1 = <kbd>A</kbd></span>
+      <span>P2 = <kbd>L</kbd> (or AI)</span>
+    </p>
+  </section>
+
+  <!-- GAMEPLAY SCREEN -->
+  <section id="game-screen" class="screen" style="display:none;">
+    <div id="hud">
+      <div class="hud-left">
+        <div>Time: <span id="timer">0.00</span>s</div>
+        <div id="position">P1: 0m | P2: 0m</div>
+      </div>
+      <div class="hud-right">
+        <div id="mode-label"></div>
+      </div>
+    </div>
+
+    <div class="race-track" id="track">
+      <!-- finish line -->
+      <div class="finish-line" id="finish"></div>
+
+      <!-- boats -->
+      <div id="player1" class="boat row1">🚣‍♂️</div>
+      <div id="player2" class="boat row2">🚣‍♀️</div>
+
+      <!-- obstacle container -->
+      <div id="obstacles"></div>
+    </div>
+
+    <!-- rhythm bars -->
+    <div class="rhythm-container">
+      <div class="rhythm">
+        <div class="label">P1 Rhythm (A)</div>
+        <div class="bar" id="bar1">
+          <div class="marker" id="marker1"></div>
+          <div class="center-aim"></div>
         </div>
-        <p class="fact">Fakta Budaya: Pacu Jalur berasal dari Riau.</p>
-    </section>
-
-    <!-- GAMEPLAY SCREEN -->
-    <section id="game-screen" style="display:none;">
-        <div id="hud">
-            <span id="timer">00:00</span>
-            <span id="position">P1: 0m | P2: 0m</span>
+      </div>
+      <div class="rhythm">
+        <div class="label">P2 Rhythm (L)</div>
+        <div class="bar" id="bar2">
+          <div class="marker" id="marker2"></div>
+          <div class="center-aim"></div>
         </div>
-        <div class="race-track">
-            <div id="player1" class="boat">🚣‍♂️</div>
-            <div id="player2" class="boat">🚣‍♀️</div>
-            <div class="finish-line"></div>
-        </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- FINISH SCREEN -->
-    <section id="finish-screen" style="display:none;">
-        <h2 id="winner"></h2>
-        <p id="final-time"></p>
-        <button onclick="restartGame()">Main Lagi</button>
-        <button onclick="showLeaderboard()">Lihat Leaderboard</button>
-    </section>
+    <div class="note">Tekan pada *center aim* untuk mendapatkan *Perfect* (boost paling besar).</div>
+  </section>
 
-    <!-- LEADERBOARD -->
-    <section id="leaderboard-screen" style="display:none;">
-        <h2>🏆 Leaderboard</h2>
-        <ol id="leaderboard-list"></ol>
-        <button onclick="backToMenu()">Kembali ke Menu</button>
-    </section>
+  <!-- FINISH SCREEN -->
+  <section id="finish-screen" class="screen" style="display:none;">
+    <h2 id="winner"></h2>
+    <p id="final-time"></p>
+    <div class="finish-buttons">
+      <button id="btn-restart">Main Lagi</button>
+      <button id="btn-to-menu">Menu Utama</button>
+      <button id="btn-leader2">Lihat Leaderboard</button>
+    </div>
+  </section>
 
-    <script src="game.js"></script>
+  <!-- LEADERBOARD -->
+  <section id="leaderboard-screen" class="screen" style="display:none;">
+    <h2>🏆 Leaderboard</h2>
+    <ol id="leaderboard-list"></ol>
+    <div class="lb-buttons">
+      <button id="btn-back-menu">Kembali ke Menu</button>
+      <button id="btn-clear-lb">Hapus Leaderboard</button>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
 </body>
 </html>
