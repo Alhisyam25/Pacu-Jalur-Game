@@ -7,16 +7,44 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Pacu Jalur Challenge 🛶</h1>
-    <p>Player 1: Tekan <strong>A</strong> | Player 2: Tekan <strong>L</strong></p>
+    <!-- START SCREEN -->
+    <section id="start-screen">
+        <h1>🛶 Pacu Jalur Challenge</h1>
+        <div class="menu-buttons">
+            <button onclick="startGame()">Start Game</button>
+            <button onclick="showHowTo()">How to Play</button>
+            <button onclick="showLeaderboard()">Leaderboard</button>
+        </div>
+        <p class="fact">Fakta Budaya: Pacu Jalur berasal dari Riau.</p>
+    </section>
 
-    <div class="race-track">
-        <div id="player1" class="boat">🚣‍♂️</div>
-        <div id="player2" class="boat">🚣‍♀️</div>
-        <div class="finish-line"></div>
-    </div>
+    <!-- GAMEPLAY SCREEN -->
+    <section id="game-screen" style="display:none;">
+        <div id="hud">
+            <span id="timer">00:00</span>
+            <span id="position">P1: 0m | P2: 0m</span>
+        </div>
+        <div class="race-track">
+            <div id="player1" class="boat">🚣‍♂️</div>
+            <div id="player2" class="boat">🚣‍♀️</div>
+            <div class="finish-line"></div>
+        </div>
+    </section>
 
-    <div id="winner"></div>
+    <!-- FINISH SCREEN -->
+    <section id="finish-screen" style="display:none;">
+        <h2 id="winner"></h2>
+        <p id="final-time"></p>
+        <button onclick="restartGame()">Main Lagi</button>
+        <button onclick="showLeaderboard()">Lihat Leaderboard</button>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboard-screen" style="display:none;">
+        <h2>🏆 Leaderboard</h2>
+        <ol id="leaderboard-list"></ol>
+        <button onclick="backToMenu()">Kembali ke Menu</button>
+    </section>
 
     <script src="game.js"></script>
 </body>

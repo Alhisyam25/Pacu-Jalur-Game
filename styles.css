@@ -4,6 +4,29 @@ body {
     background-color: #e6f7ff;
 }
 
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.menu-buttons {
+    margin: 20px 0;
+}
+
+.fact {
+    font-style: italic;
+    margin-top: 20px;
+}
+
+#hud {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 30px;
+    font-weight: bold;
+}
+
 .race-track {
     position: relative;
     width: 90%;
@@ -21,13 +44,8 @@ body {
     transition: left 0.05s linear;
 }
 
-#player1 {
-    top: 20px;
-}
-
-#player2 {
-    top: 90px;
-}
+#player1 { top: 20px; }
+#player2 { top: 90px; }
 
 .finish-line {
     position: absolute;
@@ -36,10 +54,4 @@ body {
     width: 5px;
     height: 100%;
     background: red;
-}
-
-#winner {
-    margin-top: 20px;
-    font-size: 1.5rem;
-    font-weight: bold;
 }
